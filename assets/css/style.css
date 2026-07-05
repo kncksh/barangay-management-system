@@ -1,0 +1,346 @@
+:root {
+    /* Color Palette - Premium Government & Modern Corporate Blue */
+    --primary-color: #0F4C81;    /* Classic Classic Blue */
+    --primary-dark: #0A365C;     /* Deep Shadow Blue */
+    --primary-light: #E6EEF4;    /* Super Soft Blue tint for hover backgrounds */
+    --accent-color: #F4B400;     /* Vivid Gold for Warning/Active states */
+    --bg-color: #F8F9FA;         /* Clean Light Gray Background */
+    
+    /* Semantic Status Colors */
+    --success-color: #2ECC71;    /* Emerald Green */
+    --danger-color: #E74C3C;     /* Alizarin Red */
+    --info-color: #3498DB;       /* Peter River Blue */
+    --warning-color: #F39C12;    /* Orange/Gold */
+    
+    /* Typography & Shading */
+    --text-main: #2D3748;        /* Slate Dark for great contrast and readability */
+    --text-muted: #718096;       /* Charcoal Gray for captions or small texts */
+    --border-color: #E2E8F0;     /* Thin clean hairline borders */
+    
+    /* Structural Layout Geometry */
+    --sidebar-width: 260px;
+    --navbar-height: 70px;
+    --radius-lg: 16px;
+    --radius-md: 10px;
+    --transition-smooth: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ==========================================
+   🧱 GLOBAL RESET & SCROLLBAR ENGINE
+   ========================================== */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Custom Minimalist Scrollbar Track & Thumb */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: #CBD5E0;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #A0AEC0;
+}
+
+/* Main Layout Setup */
+.main-wrapper-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ==========================================
+   💎 SIDEBAR NAVIGATION MANAGEMENT
+   ========================================== */
+.sidebar {
+    width: var(--sidebar-width);
+    min-width: var(--sidebar-width);
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background-color: var(--primary-color);
+    background-image: linear-gradient(180deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+    color: #ffffff;
+    box-shadow: 5px 0 25px rgba(15, 76, 129, 0.1);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    transition: var(--transition-smooth);
+}
+
+.sidebar-brand {
+    height: var(--navbar-height);
+    display: flex;
+    align-items: center;
+    padding: 0 25px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.sidebar-menu {
+    list-style: none;
+    padding: 20px 0;
+    margin: 0;
+    flex-grow: 1;
+    overflow-y: auto;
+}
+
+.sidebar-menu li {
+    margin: 6px 14px;
+}
+
+.sidebar-menu li a {
+    display: flex;
+    align-items: center;
+    padding: 12px 16px;
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    border-radius: var(--radius-md);
+    font-weight: 400;
+    font-size: 0.92rem;
+    letter-spacing: 0.3px;
+    transition: var(--transition-smooth);
+}
+
+/* Sidebar Hover Mechanics */
+.sidebar-menu li a:hover {
+    background-color: rgba(255, 255, 255, 0.07);
+    color: #ffffff;
+    padding-left: 22px;
+}
+
+/* Sidebar Active Module Status */
+.sidebar-menu li.active a {
+    background-color: rgba(255, 255, 255, 0.15);
+    color: var(--accent-color) !important;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.sidebar-menu li a i {
+    width: 28px;
+    font-size: 1.15rem;
+    transition: var(--transition-smooth);
+}
+
+.sidebar-menu li.active a i {
+    transform: scale(1.05);
+}
+
+/* ==========================================
+   🚀 MAIN WORKSPACE CONTENT AREA
+   ========================================== */
+.main-wrapper {
+    margin-left: var(--sidebar-width);
+    width: calc(100% - var(--sidebar-width));
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    box-sizing: border-box;
+    transition: var(--transition-smooth);
+}
+
+.top-navbar {
+    height: var(--navbar-height);
+    background-color: #ffffff;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 35px;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+}
+
+.content-body {
+    padding: 35px;
+    flex-grow: 1;
+}
+
+/* ==========================================
+   ✨ HIGH-CONVERTING DASHBOARD CARDS
+   ========================================== */
+.card-dashboard {
+    border: none !important;
+    border-radius: var(--radius-lg) !important;
+    background-color: #ffffff;
+    box-shadow: 0 5px 20px rgba(160, 174, 192, 0.07) !important;
+    transition: var(--transition-smooth) !important;
+}
+
+/* Premium smooth lift animation on mouse hover */
+.card-dashboard:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(15, 76, 129, 0.08) !important;
+}
+
+/* Utility accent-lines for cards */
+.border-primary { border-color: var(--primary-color) !important; }
+.border-success { border-color: var(--success-color) !important; }
+.border-info    { border-color: var(--info-color) !important; }
+.border-warning { border-color: var(--warning-color) !important; }
+.border-start-4 { border-left-width: 5px !important; }
+
+/* ==========================================
+   📋 TABLES, LISTS & BADGES
+   ========================================== */
+.table-responsive {
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+    background: #ffffff;
+}
+
+.table {
+    margin-bottom: 0 !important;
+}
+
+.table thead th {
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.72rem;
+    letter-spacing: 0.8px;
+    color: var(--text-muted);
+    background-color: #F8FAFC;
+    border-bottom: 1px solid var(--border-color);
+    padding: 16px 20px;
+}
+
+.table tbody td {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 0.9rem;
+}
+
+/* Rounded Pill Badges Customization */
+.badge {
+    padding: 6px 12px !important;
+    font-weight: 500 !important;
+    border-radius: 30px !important;
+}
+
+/* ==========================================
+   ⚙️ DYNAMIC INPUT FORMS & CONTROLS
+   ========================================== */
+.form-control, .form-select {
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    color: var(--text-main);
+    padding: 12px;
+    font-size: 0.92rem;
+    transition: var(--transition-smooth);
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.15);
+    background-color: #ffffff;
+}
+
+/* Dropdown User Overrides */
+.dropdown-menu {
+    border: 1px solid var(--border-color) !important;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08) !important;
+    border-radius: var(--radius-md) !important;
+    padding: 8px !important;
+}
+
+.dropdown-item {
+    border-radius: 6px;
+    padding: 8px 16px !important;
+    font-size: 0.9rem;
+    color: var(--text-main);
+    transition: var(--transition-smooth);
+}
+
+.dropdown-item:hover {
+    background-color: var(--primary-light) !important;
+    color: var(--primary-color) !important;
+}
+
+/* ==========================================
+   🔐 EXCLUSIVE LOGIN PAGE UTILITIES (FIXED Namespace)
+   ========================================== */
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--bg-color);
+    background-image: linear-gradient(135deg, #E6EEF4 0%, var(--bg-color) 100%);
+}
+
+.login-card {
+    border: none;
+    border-radius: var(--radius-lg);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+    overflow: hidden;
+    width: 100%;
+    max-width: 420px;
+    background: #ffffff;
+    border: 1px solid var(--border-color);
+}
+
+.login-header {
+    background-color: var(--primary-color);
+    background-image: linear-gradient(180deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+    color: #ffffff;
+    padding: 35px 30px;
+    text-align: center;
+}
+
+.login-body {
+    padding: 35px 30px;
+}
+
+.btn-login {
+    background-color: var(--primary-color);
+    color: #ffffff;
+    border-radius: var(--radius-md);
+    padding: 12px;
+    font-weight: 600;
+    border: none;
+    transition: var(--transition-smooth);
+}
+
+.btn-login:hover {
+    background-color: var(--primary-dark);
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+/* ==========================================
+   📱 RESPONSIVE SECURITY (MOBILE CONSTRAINTS)
+   ========================================== */
+@media (max-width: 992px) {
+    .sidebar {
+        margin-left: calc(-1 * var(--sidebar-width));
+        box-shadow: none;
+    }
+    .main-wrapper {
+        margin-left: 0;
+        width: 100%;
+    }
+    .sidebar.active {
+        margin-left: 0;
+        box-shadow: 10px 0 40px rgba(0, 0, 0, 0.15);
+    }
+    .content-body {
+        padding: 20px;
+    }
+    .top-navbar {
+        padding: 0 20px;
+    }
+}
